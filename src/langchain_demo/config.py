@@ -12,9 +12,9 @@ DEFAULT_ENV_FILE = PROJECT_ROOT / ".env"
 
 
 def load_project_environment(
-        env_file: Path = DEFAULT_ENV_FILE,
-        *,
-        override: bool = False,
+    env_file: Path = DEFAULT_ENV_FILE,
+    *,
+    override: bool = False,
 ) -> bool:
     """加载明确指定的环境文件，避免 Notebook 工作目录影响查找结果。"""
     return load_dotenv(dotenv_path=env_file, override=override)
@@ -47,6 +47,6 @@ def get_opencode_api(*, override: bool = False) -> tuple[str, str]:
     )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     api_key, api_url = get_opencode_api(override=True)
     print(api_key, api_url)
