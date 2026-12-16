@@ -1,7 +1,6 @@
 from langchain.chat_models import init_chat_model
-from langchain_demo.config import get_opencode_api
 from langchain_core.tools import tool
-from openai import api_key, base_url
+from langchain_demo.config import get_opencode_api
 
 api_key, base_url = get_opencode_api(override=True)
 
