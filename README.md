@@ -5,9 +5,10 @@ Notebook 中验证，可复用逻辑再沉淀到 `src/langchain_demo`，测试�
 
 ## 环境职责
 
-- Conda：创建并管理完整的 Python 3.12 项目环境。
-- `environment.yml`：固定运行依赖和开发工具版本。
-- `pyproject.toml`：声明项目的直接依赖和开发工具。
+- uv：创建项目级 `.venv`，按锁文件安装、同步依赖，并通过 `uv run` 执行项目命令。
+- `pyproject.toml`：声明直接运行依赖、`dev` 开发依赖组（`[dependency-groups]`）和质量工具配置。
+- `uv.lock`：由 uv 生成并提交的完整依赖锁，固定直接、间接依赖及其版本。
+- `.python-version`：固定项目使用的 Python 3.12，uv 在需要时可据此自动下载解释器。
 - `.env`：仅保存本机密钥，不进入 Git。
 - `.env.example`：记录团队需要配置的变量名称和非敏感默认值。
 
@@ -15,32 +16,40 @@ Notebook 中验证，可复用逻辑再沉淀到 `src/langchain_demo`，测试�
 
 ## 首次初始化
 
-需要提前安装 Miniconda 或 Anaconda，并保证 PowerShell 中可以执行 `conda`。
+需要先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，并保证 PowerShell 中可以执行 `uv --version`。Windows 可使用：
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+重新打开终端后初始化项目：
 
 ```powershell
 Set-Location langchain_demo
 Copy-Item .env.example .env
 .\scripts\bootstrap.ps1
-conda activate langchain-demo
 ```
 
 随后在 `.env` 中填写自己的 `DEEPSEEK_API_KEY`。初始化脚本会：
 
-1. 创建或更新 `langchain-demo` Conda 环境；
-2. 按照 `environment.yml` 安装项目和开发依赖；
+1. 执行 `uv sync --locked`，按 `uv.lock` 在项目根目录创建 `.venv`（缺少 Python 3.12 时由 uv 自动下载）；
+2. 安装运行依赖、`dev` 组开发工具和当前项目；
 3. 注册名为 `langchain-demo` 的 Jupyter Kernel。
+
+不需要手动激活虚拟环境。在项目目录中用 `uv run <命令>` 即可在项目环境中执行命令，uv 会按需先同步环境。
 
 ## 日常验证
 
 ```powershell
-conda activate langchain-demo
-ruff format --check .
-ruff check .
-mypy
-pytest
+uv run ruff format --check .
+uv run ruff check .
+uv run mypy
+uv run pytest
 ```
 
 这些检查不会调用真实模型 API，也不会产生模型费用。
+
+Notebook 选择 `Python 3.12 (langchain-demo)` Kernel；IDE 可将项目解释器指向 `.venv\Scripts\python.exe`。
 
 ## 项目结构
 
@@ -52,8 +61,9 @@ langchain_demo/
 ├── src/langchain_demo/         # 可复用的正式 Python 代码
 ├── tests/                      # 不依赖真实外部服务的自动化测试
 ├── .env.example               # 环境变量模板
-├── environment.yml            # Conda 环境与依赖定义
-└── pyproject.toml             # 项目元数据和工具配置
+├── .python-version            # Python 版本
+├── pyproject.toml             # 项目元数据、依赖与工具配置
+└── uv.lock                    # uv 锁文件
 ```
 
 ## 学习代码约定

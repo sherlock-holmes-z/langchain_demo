@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "langchain-demo"
 version = "0.1.0"
-description = "LangChain 1.4 learning workspace with a reproducible Conda environment"
+description = "LangChain 1.4 learning workspace managed with uv"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -21,11 +21,11 @@ dependencies = [
     "python-dotenv==1.2.3",
     # 为 Notebook 和命令行输出提供结构化、高亮的 rprint。
     "rich==15.0.0",
-    # 为 VS Code/Jupyter 注册独立的 Conda Kernel，不安装完整 JupyterLab。
+    # 为 VS Code/Jupyter 注册独立的项目 Kernel，不安装完整 JupyterLab。
     "ipykernel==7.3.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "mypy==2.3.1",
     "pytest==9.1.1",
