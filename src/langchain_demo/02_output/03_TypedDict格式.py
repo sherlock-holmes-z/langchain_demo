@@ -23,6 +23,7 @@ class MovieTypedDict(TypedDict):
     rating: Annotated[float, "豆瓣评分"]
 
 
+# 获取结构化结果的方式
 # include_raw=True  输出整个aiMessage,解析后的结果在parsed属性中
 structured_model = chat_model.with_structured_output(MovieTypedDict, include_raw=True)
 res = structured_model.invoke("给我介绍一下电影【复仇者联盟5】")

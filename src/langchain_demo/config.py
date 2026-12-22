@@ -42,8 +42,8 @@ def get_deepseek_api(*, override: bool = False) -> tuple[str, str]:
 def get_opencode_api(*, override: bool = False) -> tuple[str, str]:
     load_project_environment(override=override)
     return (
-        require_environment_variable("OPENCODE_API_KEY"),
-        require_environment_variable("OPENCODE_API_URL"),
+        require_environment_variable("OPENAI_API_KEY"),
+        require_environment_variable("OPENAI_API_BASE"),
     )
 
 
