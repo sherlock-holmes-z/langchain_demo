@@ -3,9 +3,9 @@ from typing import Annotated, TypedDict
 from langchain.chat_models import init_chat_model
 from rich import print as rprint
 
-from langchain_demo.config import get_opencode_api
+from langchain_demo.config import get_openai_api
 
-api_key, api_url = get_opencode_api(override=True)
+api_key, api_url = get_openai_api(override=True)
 
 chat_model = init_chat_model(
     model="deepseek-v4-pro",

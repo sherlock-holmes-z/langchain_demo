@@ -3,9 +3,9 @@ from langchain_core.messages import BaseMessage, HumanMessage
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
-from langchain_demo.config import get_opencode_api
+from langchain_demo.config import get_openai_api
 
-api_key, api_url = get_opencode_api()
+api_key, api_url = get_openai_api()
 
 chat_model = init_chat_model(
     api_key=api_key,
