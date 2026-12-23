@@ -23,6 +23,7 @@ dependencies = [
     "rich==15.0.0",
     # 为 VS Code/Jupyter 注册独立的项目 Kernel，不安装完整 JupyterLab。
     "ipykernel==7.3.0",
+    "uuid>=1.30",
 ]
 
 [dependency-groups]
