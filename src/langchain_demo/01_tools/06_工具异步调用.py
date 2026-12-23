@@ -28,7 +28,7 @@ def get_area(city: str) -> str:
     return f"{city}有1000平方公里"
 
 
-async def async_get_people(city: str):
+async def async_get_people(city: str) -> str:
     return f"{city}有200人"
 
 
@@ -40,7 +40,7 @@ async def get_people(city: str) -> str:
     return await async_get_people(city)
 
 
-async def main():
+async def main() -> None:
     tool_dict = {t.get_name(): t for t in [get_people, get_area]}
 
     final_chat_model = chat_model.bind_tools(list(tool_dict.values()))

@@ -1,7 +1,9 @@
+from typing import Any
+
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import AnyMessage, HumanMessage, SystemMessage
 from langchain_core.tools import tool
 from rich import print as rprint
 
@@ -21,7 +23,7 @@ chat_model = init_chat_model(
 
 
 @tool(parse_docstring=True)
-def get_weather(city: str):
+def get_weather(city: str) -> str:
     """
     查询城市天气
 
@@ -32,7 +34,10 @@ def get_weather(city: str):
 
 
 model_agent = create_agent(model=chat_model, tools=[get_weather])
-message_list: list = [SystemMessage("你只能回答天气有关问题"), HumanMessage(content="今天上海天气怎么样，会不会下雨")]
+message_list: list[AnyMessage | dict[str, Any]] = [
+    SystemMessage("你只能回答天气有关问题"),
+    HumanMessage(content="今天上海天气怎么样，会不会下雨"),
+]
 res = model_agent.invoke({"messages": message_list})
 # agent会在llm返回工具信息后自动调用，再根据工具信息返回aiMessage
 rprint(res)

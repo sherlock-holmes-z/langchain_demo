@@ -55,5 +55,7 @@ structured_model = chat_model.with_structured_output(
 )
 
 res = structured_model.invoke("李四是男的，身高4米。喜欢唱歌跳舞打篮球，住在上海市上城区，故乡是河南和河北")
+if not isinstance(res, Person):
+    raise TypeError(f"结构化输出类型错误：{type(res).__name__}")
 rprint(res)
 print(res.gender.value)

@@ -1,5 +1,6 @@
 from langchain.chat_models import init_chat_model
 from langchain_core.tools import tool
+
 from langchain_demo.config import get_openai_api
 
 api_key, base_url = get_openai_api(override=True)
@@ -31,4 +32,4 @@ if response.tool_calls:
     print('ai want use:', response.tool_calls)
     print('tools no answer:', response.content)
 else:
-    print('answer:' + response.content)
+    print('answer:' + response.text)

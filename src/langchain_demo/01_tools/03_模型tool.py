@@ -41,8 +41,8 @@ response = model_with_tools.invoke(message)
 message.append(response)  # 追加模型的 AIMessage
 
 for tool_call in response.tool_calls:
-    tool = tools_map[tool_call["name"]]
-    result = tool.invoke(tool_call["args"])
+    selected_tool = tools_map[tool_call["name"]]
+    result = selected_tool.invoke(tool_call["args"])
     message.append(ToolMessage(content=str(result), tool_call_id=tool_call["id"]))
 
 rprint(message)

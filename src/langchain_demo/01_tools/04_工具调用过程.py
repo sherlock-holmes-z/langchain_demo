@@ -21,7 +21,7 @@ class WeatherInfo(BaseModel):
 
 
 @tool(description="查询城市天气", args_schema=WeatherInfo)
-def get_weather(city: str, need_tomorrow: bool):
+def get_weather(city: str, need_tomorrow: bool) -> str:
     res = f"{city}今天天气很好。"
     if need_tomorrow:
         res = res + "明天天气也不错"
