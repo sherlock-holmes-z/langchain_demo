@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Python | 3.12 | 当前 AI 生态兼容性较稳定的解释器版本 |
 | LangChain | 1.4.0 | Agent、Middleware 和模型编排 |
+| FastMCP | 4.2.11 | MCP Server 与 `langchain.mcp.MCPAdapter` |
 | langchain-deepseek | 1.1.0 | `ChatDeepSeek` 专用集成 |
 | langchain-openai | 1.6.2 | OpenAI API 风格的 LangChain 基础适配 |
 | OpenAI SDK | 3.14.1 | 直接调用 DeepSeek 的 OpenAI 兼容接口 |

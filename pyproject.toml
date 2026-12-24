@@ -9,8 +9,8 @@ description = "LangChain 1.4 learning workspace managed with uv"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    # 高层 Agent、Middleware 和模型编排能力；按学习计划固定到指定版本。
-    "langchain==1.4.0",
+    # 高层 Agent、Middleware、模型编排和内置 MCP 客户端；固定版本保证学习环境一致。
+    "langchain[mcp]==1.4.0",
     # DeepSeek 的官方 LangChain 适配器，提供 ChatDeepSeek。
     "langchain-deepseek==1.1.0",
     # 用于比较 ChatOpenAI 兼容调用；也为 ChatDeepSeek 提供底层适配能力。
